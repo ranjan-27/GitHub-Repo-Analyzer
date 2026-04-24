@@ -12,6 +12,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.get("/", (req, res) => {
+  res.send("🚀 Git AI Backend is running!");
+});
+
 app.post("/analyze", async (req, res) => {
   try {
     const { repoUrl } = req.body;
@@ -28,6 +32,11 @@ app.post("/analyze", async (req, res) => {
     const aiText = await analyzeRepo(repoData);
     const aiData = extractJSON(aiText);
 
+    if (aiData.error) {
+      console.error("AI Extraction Error:", aiData.error);
+      return res.status(500).json({ error: "AI failed to process data" });
+    }
+
     const score = calculateScore(repoData, aiData);
 
     res.json({
@@ -39,8 +48,8 @@ app.post("/analyze", async (req, res) => {
     });
 
   } catch (err) {
-    console.log("Server Error:", err.message);
-    res.status(500).json({ error: "Something went wrong" });
+    console.error("Server Error Details:", err);
+    res.status(500).json({ error: "Internal Server Error" });
   }
 });
 

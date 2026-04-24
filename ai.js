@@ -21,7 +21,7 @@ ${data.readme}
 
 Return ONLY:
 {
-  "summary": "short summary",
+  "summary": "short summary at least 2 lines",
   "tech_stack": ["tech1", "tech2"],
   "improvements": ["suggestion1", "suggestion2"],
   "complexity": "Beginner | Intermediate | Advanced",
@@ -31,7 +31,7 @@ Return ONLY:
 `;
 
   const response = await groq.chat.completions.create({
-    model: "llama3-8b-8192",
+    model: "llama-3.1-8b-instant",
     messages: [{ role: "user", content: prompt }],
     temperature: 0.3,
   });

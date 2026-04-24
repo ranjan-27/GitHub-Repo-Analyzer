@@ -4,8 +4,15 @@ async function getRepoData(repoUrl) {
   try {
     const parts = repoUrl.split("/");
     const owner = parts[3];
-    const repo = parts[4];
+    let repo = parts[4];
     
+    // Clean repo name (remove .git if present)
+    if (repo.endsWith(".git")) {
+      repo = repo.slice(0, -4);
+    }
+
+    console.log(`🔍 Fetching GitHub data for: ${owner}/${repo}`);
+
     const headers = {};
     if (process.env.GITHUB_TOKEN) {
       headers.Authorization = `token ${process.env.GITHUB_TOKEN}`;
