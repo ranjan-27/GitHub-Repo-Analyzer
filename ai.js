@@ -31,7 +31,7 @@ Return ONLY:
 `;
 
   const response = await groq.chat.completions.create({
-    model: "openai/gpt-oss-120b", // 👈 use this if available
+    model: "llama3-8b-8192",
     messages: [{ role: "user", content: prompt }],
     temperature: 0.3,
   });

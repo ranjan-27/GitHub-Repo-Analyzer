@@ -1,18 +1,19 @@
 // use github api to get user info and repos
 const axios = require('axios');
-
-
-
 async function getRepoData(repoUrl) {
   try {
     const parts = repoUrl.split("/");
     const owner = parts[3];
     const repo = parts[4];
-
-
     
+    const headers = {};
+    if (process.env.GITHUB_TOKEN) {
+      headers.Authorization = `token ${process.env.GITHUB_TOKEN}`;
+    }
+
     const repoRes = await axios.get(
-      `https://api.github.com/repos/${owner}/${repo}`
+      `https://api.github.com/repos/${owner}/${repo}`,
+      { headers }
     );
 
     let readme = "No README found";
@@ -21,7 +22,10 @@ async function getRepoData(repoUrl) {
          const readmeRes = await axios.get(
       `https://api.github.com/repos/${owner}/${repo}/readme`,
       {
-        headers: { Accept: "application/vnd.github.v3.raw" },
+        headers: { 
+          Accept: "application/vnd.github.v3.raw",
+          ...(process.env.GITHUB_TOKEN ? { Authorization: `token ${process.env.GITHUB_TOKEN}` } : {})
+        },
       }
       
     );
