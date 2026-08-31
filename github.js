@@ -58,4 +58,4 @@ async function getRepoData(repoUrl) {
   }
 }
 
-module.exports = { getRepoData}
+module.exports = {getRepoData}

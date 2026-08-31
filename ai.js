@@ -31,7 +31,7 @@ Return ONLY:
 `;
 
   const response = await groq.chat.completions.create({
-    model: "llama-3.1-8b-instant",
+    model: "openai/gpt-oss-20b",
     messages: [{ role: "user", content: prompt }],
     temperature: 0.3,
   });
@@ -40,3 +40,36 @@ Return ONLY:
 }
 
 module.exports = { analyzeRepo };
+
+async function connectDB(){
+
+  try{
+    await mongoose.connect(process.env.MONGODB_URI)
+.then(()=> console.log("MongoDB connected"))
+  }
+  catch(err){
+    console.error("MongoDB connection error:", err);
+  }
+}
+
+function p(){ // it is basically return the result of the asynchronous function 
+  return new Promise((resolve,reject) => {
+      let s=true;
+      if(s) resolve("Success");
+      else reject("Error");
+  })
+}
+
+async function test(){
+try{
+  const d=await p();
+  console.log(d);
+}
+  catch(err){
+    console.error("Error:", err);
+  }
+  
+
+}
+
+ 
