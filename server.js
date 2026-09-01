@@ -2,19 +2,40 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 const port = process.env.PORT || 5000;
-const { getRepoData } = require("./github");
+const { getRepoData, getRepoFiles } = require("./github");
 const { analyzeRepo } = require("./ai");
 const { extractJSON } = require("./utils");
+const ragRoutes = require("./routes/ragRoutes");
 const { calculateScore } = require("./scoring");
+
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
+app.use("/api/rag", ragRoutes);
 
 app.get("/", (req, res) => {
   res.send("🚀 Git AI Backend is running!");
 });
+app.post("/repo-files", async (req, res) => {
+  const { repoUrl } = req.body;
+
+  if (!repoUrl) {
+    return res.status(400).json({
+      error: "Repository URL is required"
+    });
+  }
+
+  const files = await getRepoFiles(repoUrl);
+
+  res.json({
+    totalFiles: files.length,
+    files
+  });
+});
+
+
 
 app.post("/analyze", async (req, res) => {
   try {

@@ -72,4 +72,39 @@ try{
 
 }
 
- 
+async function answerRepoQuestion(question, context) {
+  const prompt = `
+You are an AI assistant that answers questions about a GitHub repository.
+
+Answer the user's question using ONLY the repository context provided below.
+
+If the context does not contain enough information to answer the question, say:
+"I couldn't find enough information in the repository."
+
+Be accurate, concise, and explain the relevant code when appropriate.
+
+Repository Context:
+${context}
+
+User Question:
+${question}
+`;
+
+  const response = await groq.chat.completions.create({
+    model: "openai/gpt-oss-20b",
+    messages: [
+      {
+        role: "user",
+        content: prompt
+      }
+    ],
+    temperature: 0.2
+  });
+
+  return response.choices[0].message.content;
+}
+
+module.exports = {
+  analyzeRepo,
+  answerRepoQuestion
+};

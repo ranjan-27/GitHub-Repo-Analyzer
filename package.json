@@ -11,10 +11,15 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@google/genai": "^2.19.0",
+    "@huggingface/inference": "^4.13.28",
+    "@langchain/core": "^1.2.9",
+    "@langchain/openai": "^1.5.10",
+    "@pinecone-database/pinecone": "^8.2.0",
     "axios": "^1.15.1",
     "cors": "^2.8.6",
     "dotenv": "^17.4.2",
     "express": "^5.2.1",
-    "groq-sdk": "^1.1.2"
+    "groq-sdk": "^1.6.0"
   }
 }
